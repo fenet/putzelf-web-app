@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Building2, Handshake, MapPin } from "lucide-react";
 import Seo from "../components/Seo";
@@ -13,6 +13,7 @@ export default function GetPartners() {
   const [status, setStatus] = useState(null);
   const [phoneError, setPhoneError] = useState(null);
   const location = useLocation();
+  const navigate = useNavigate();
   const locale = getLocaleFromPathname(location.pathname);
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,8 +33,16 @@ export default function GetPartners() {
         body: JSON.stringify(body),
       });
       if (!res.ok) throw new Error("Network");
-      setStatus("success");
-      e.target.reset();
+      navigate(getLocalizedPath(locale, "thankYou"), {
+        replace: true,
+        state: {
+          thankYouAccess: true,
+          conversion: {
+            standort: body.location === "graz" ? "Graz" : "Wien",
+            formular: "kontakt",
+          },
+        },
+      });
     } catch (err) {
       console.error(err);
       setStatus("error");

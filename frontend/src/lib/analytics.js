@@ -7,6 +7,19 @@ let fbId = null;
 let gtmId = null;
 let leadinfoId = null;
 const META_TRACKING_ENABLED = import.meta.env.VITE_META_TRACKING_ENABLED === "true";
+const GTM_EVENT_PARAMS = new Set([
+  "standort",
+  "formular",
+  "cta",
+  "source",
+  "service_type",
+  "service_key",
+  "contact_method",
+  "duration",
+  "price",
+  "value",
+  "currency",
+]);
 
 let consentState = {
   analytics: false,
@@ -144,7 +157,13 @@ export function initAnalytics({ gaMeasurementId, fbPixelId }) {
   gaId = gaMeasurementId || null;
   // Meta remains available for later reuse, but is off unless explicitly enabled.
   fbId = META_TRACKING_ENABLED ? fbPixelId || null : null;
-  gtmId = import.meta.env.VITE_GTM_ID || null;
+  const configuredGtmId = import.meta.env.VITE_GTM_ID?.trim() || null;
+  gtmId = configuredGtmId && /^GTM-[A-Z0-9]+$/.test(configuredGtmId)
+    ? configuredGtmId
+    : null;
+  if (configuredGtmId && !gtmId && import.meta.env.DEV) {
+    console.warn("VITE_GTM_ID must use the GTM-XXXXXXXX format.");
+  }
   leadinfoId = import.meta.env.VITE_LEADINFO_ID || "LI-6A5A69438E145";
 
   // Read existing consent.
@@ -232,7 +251,13 @@ export function trackPageview(pathname) {
 }
 
 export function trackEvent(eventName, params = {}) {
-  if (!eventName || !hasAnalyticsConsent()) return;
+  if (!eventName) return;
+
+  // GTM is categorized as a marketing service and only receives events after
+  // marketing consent. This consent is independent of GA4 analytics consent.
+  trackGtmEvent(eventName, params);
+
+  if (!hasAnalyticsConsent()) return;
   try {
     if (window.gtag && gaId) {
       window.gtag('event', eventName, params || {});
@@ -282,6 +307,21 @@ export function trackEvent(eventName, params = {}) {
       console.error('Error tracking event:', error);
     }
   }
+}
+
+export function trackGtmEvent(eventName, params = {}) {
+  if (!eventName || !gtmId || !getStoredConsentState().marketing) return false;
+
+  const safeParams = Object.fromEntries(
+    Object.entries(params || {}).filter(([key, value]) =>
+      GTM_EVENT_PARAMS.has(key) &&
+      ["string", "number", "boolean"].includes(typeof value)
+    )
+  );
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ ...safeParams, event: eventName });
+  return true;
 }
 
 // Map custom events to Meta's standard events for better tracking

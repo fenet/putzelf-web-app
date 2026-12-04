@@ -128,6 +128,7 @@ function validateNoindexServerHeaders() {
     `/${locale}/register`,
     `/${locale}/admin`,
     `/${locale}/order/seo05-check`,
+    `/${locale}${routeRegistry.thankYou[locale]}`,
   ]);
   const uncoveredPaths = noindexPaths.filter((routePath) => !routeMatcher.test(routePath));
   if (uncoveredPaths.length) {
@@ -181,9 +182,12 @@ function validateLegacyServerRules() {
 
   for (const expectedRule of [
     "RewriteRule ^$ https://putzelf.com/de/ [R=301,L]",
-    "RewriteRule ^de/services/(?:wien|graz)/?$ https://putzelf.com/de/services [R=301,L,NC]",
-    "RewriteRule ^de/(?:wien|graz)/services/?$ https://putzelf.com/de/services [R=301,L,NC]",
-    "RewriteRule ^en/(?:vienna|graz)/services/?$ https://putzelf.com/en/services [R=301,L,NC]",
+    "RewriteRule ^de/services/wien/?$ https://putzelf.com/de/wien [R=301,L,NC]",
+    "RewriteRule ^de/services/graz/?$ https://putzelf.com/de/graz [R=301,L,NC]",
+    "RewriteRule ^de/wien/services/?$ https://putzelf.com/de/wien [R=301,L,NC]",
+    "RewriteRule ^de/graz/services/?$ https://putzelf.com/de/graz [R=301,L,NC]",
+    "RewriteRule ^en/vienna/services/?$ https://putzelf.com/en/vienna [R=301,L,NC]",
+    "RewriteRule ^en/graz/services/?$ https://putzelf.com/en/graz [R=301,L,NC]",
     "RewriteRule ^landing-alt/?$ https://putzelf.com/de/ [R=301,L]",
     "RewriteRule ^(de|en)/landing-alt/?$ https://putzelf.com/$1/ [R=301,L]",
     "RewriteRule ^(de|en)/profile/?$ https://putzelf.com/$1/booking [R=301,L]",
@@ -258,12 +262,12 @@ const permanentRedirects = [
   ["/", "/de/"],
   ["/landing-alt", "/de/"],
   ["/services", "/de/services"],
-  ["/de/services/wien", "/de/services"],
-  ["/de/services/graz", "/de/services"],
-  ["/de/wien/services", "/de/services"],
-  ["/de/graz/services", "/de/services"],
-  ["/en/vienna/services", "/en/services"],
-  ["/en/graz/services", "/en/services"],
+  ["/de/services/wien", "/de/wien"],
+  ["/de/services/graz", "/de/graz"],
+  ["/de/wien/services", "/de/wien"],
+  ["/de/graz/services", "/de/graz"],
+  ["/en/vienna/services", "/en/vienna"],
+  ["/en/graz/services", "/en/graz"],
   ["/contact", "/de/kontakt"],
   ["/kontakt", "/de/kontakt"],
   ["/job-opening", "/de/karriere"],
@@ -343,12 +347,12 @@ function startStaticServer(routes) {
         "/landing-alt": "/de/",
         "/de/landing-alt": "/de/",
         "/en/landing-alt": "/en/",
-        "/de/services/wien": "/de/services",
-        "/de/services/graz": "/de/services",
-        "/de/wien/services": "/de/services",
-        "/de/graz/services": "/de/services",
-        "/en/vienna/services": "/en/services",
-        "/en/graz/services": "/en/services",
+        "/de/services/wien": "/de/wien",
+        "/de/services/graz": "/de/graz",
+        "/de/wien/services": "/de/wien",
+        "/de/graz/services": "/de/graz",
+        "/en/vienna/services": "/en/vienna",
+        "/en/graz/services": "/en/graz",
         "/imprint": "/de/impressum",
         "/calculator": "/de/booking",
         "/de/calculator": "/de/booking",
@@ -386,7 +390,7 @@ function startStaticServer(routes) {
         return;
       }
 
-      const isGone = /^\/de\/services\/(?:wien|graz)$/i.test(normalizedPath) || retiredConsumerGonePaths.includes(normalizedPath);
+      const isGone = retiredConsumerGonePaths.includes(normalizedPath);
       const route = routeByPath.get(normalizedPath);
       const isNotFoundRoute = route?.status === 404 || /^\/(?:de|en)\/404$/.test(normalizedPath);
       const dynamicOrder = normalizedPath.match(/^\/(de|en)\/order\/[^/]+$/);
@@ -495,6 +499,7 @@ function validateStructuredData(documents, route, canonical) {
   const expectedIds = {
     organization: `${SITE_URL}/#organization`,
     localBusiness: `${SITE_URL}/#localbusiness`,
+    grazBranch: `${SITE_URL}/#graz-branch`,
     webSite: `${SITE_URL}/#website`,
     logo: `${SITE_URL}/#logo`,
   };
@@ -525,6 +530,16 @@ function validateStructuredData(documents, route, canonical) {
     || !localBusiness.address.addressLocality || localBusiness.address.addressCountry !== "AT") {
     fail("LocalBusiness must provide a structured Austrian PostalAddress");
   }
+  const grazBranch = nodes.find((node) => node?.["@id"] === expectedIds.grazBranch);
+  if (!grazBranch || grazBranch["@type"] !== "LocalBusiness" || grazBranch.name !== "PutzELF Graz"
+    || grazBranch.address?.["@type"] !== "PostalAddress"
+    || grazBranch.address.streetAddress !== "Waagner-Biro-Straße 47"
+    || grazBranch.address.postalCode !== "8020"
+    || grazBranch.address.addressLocality !== "Graz"
+    || grazBranch.address.addressCountry !== "AT"
+    || grazBranch.branchOf?.["@id"] !== expectedIds.organization) {
+    fail("Graz branch must have a stable LocalBusiness entity and structured Austrian address");
+  }
   const servedAreas = Array.isArray(localBusiness.areaServed) ? localBusiness.areaServed.join(" ") : String(localBusiness.areaServed || "");
   if (!/Wien|Vienna/i.test(servedAreas) || !/Graz/i.test(servedAreas) || !/Umgebung|surrounding areas/i.test(servedAreas)) {
     fail("LocalBusiness areaServed must identify Vienna and Graz and their surrounding areas");
@@ -549,6 +564,15 @@ function validateStructuredData(documents, route, canonical) {
     }
     if (webPage.mainEntity?.["@id"] !== service["@id"] || !hasBreadcrumb) {
       fail("service detail page must connect its Service and BreadcrumbList to the WebPage");
+    }
+  }
+
+  if (["cityVienna", "cityGraz"].includes(route.key)) {
+    const expectedLocationId = route.key === "cityGraz" ? expectedIds.grazBranch : expectedIds.localBusiness;
+    if (webPage.mainEntity?.["@id"] !== expectedLocationId
+      || webPage.about?.["@id"] !== expectedLocationId
+      || !hasBreadcrumb) {
+      fail("city page must identify its matching LocalBusiness location and expose a BreadcrumbList");
     }
   }
 
@@ -586,6 +610,8 @@ function verifyCrawlableLinkGraph() {
       `/${locale}${routeRegistry.blog[locale]}`,
       `/${locale}${routeRegistry.privacy[locale]}`,
       `/${locale}${routeRegistry.imprint[locale]}`,
+      `/${locale}${routeRegistry.cityVienna[locale]}`,
+      `/${locale}${routeRegistry.cityGraz[locale]}`,
       ...legalFilePaths,
       ...serviceEntries.map(([, definition]) => `/${locale}${definition[locale]}`),
     ];
@@ -598,6 +624,20 @@ function verifyCrawlableLinkGraph() {
       const cardPath = `/${locale}${definition[locale]}`;
       if (homeHrefs.filter((href) => href === cardPath).length < 2) {
         throw new Error(`${homePath} - service card ${key} must link to ${cardPath} in addition to the footer link`);
+      }
+    }
+
+    for (const key of ["cityVienna", "cityGraz"]) {
+      const cityPath = `/${locale}${routeRegistry[key][locale]}`;
+      const cityHrefs = extractAnchorHrefs(readPrerenderedHtml(cityPath));
+      const requiredCityLinks = [
+        `/${locale}${routeRegistry.contact[locale]}`,
+        ...serviceEntries.filter(([serviceKey]) => serviceKey.startsWith("business"))
+          .map(([, definition]) => `/${locale}${definition[locale]}`),
+      ];
+      const missingCityLinks = requiredCityLinks.filter((href) => !cityHrefs.includes(href));
+      if (missingCityLinks.length) {
+        throw new Error(`${cityPath} - city page is missing crawlable contact or service links: ${missingCityLinks.join(", ")}`);
       }
     }
 
@@ -1050,8 +1090,12 @@ async function verifyServerRouteMatrix(baseUrl, routes) {
     ["/landing-alt", "www.putzelf.com", "https", "https://putzelf.com/de/"],
     ["/de/landing-alt", "putzelf.com", "http", "https://putzelf.com/de/"],
     ["/en/landing-alt", "www.putzelf.com", "https", "https://putzelf.com/en/"],
-    ["/de/services/wien", "www.putzelf.com", "https", "https://putzelf.com/de/services"],
-    ["/de/services/graz", "putzelf.com", "http", "https://putzelf.com/de/services"],
+    ["/de/services/wien", "www.putzelf.com", "https", "https://putzelf.com/de/wien"],
+    ["/de/services/graz", "putzelf.com", "http", "https://putzelf.com/de/graz"],
+    ["/de/wien/services", "putzelf.com", "https", "/de/wien"],
+    ["/de/graz/services", "putzelf.com", "https", "/de/graz"],
+    ["/en/vienna/services", "www.putzelf.com", "https", "https://putzelf.com/en/vienna"],
+    ["/en/graz/services", "putzelf.com", "http", "https://putzelf.com/en/graz"],
     ["/de/booking/", "putzelf.com", "https", "/de/booking"],
     ["/en/booking/", "putzelf.com", "https", "/en/booking"],
     ["/de/booking/?utm_source=campaign", "putzelf.com", "https", "/de/booking?utm_source=campaign"],
@@ -1150,6 +1194,14 @@ async function verifyClientRenderedRoutes(page, baseUrl, routes) {
     await page.evaluate(() => new Promise((resolve) => {
       requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(resolve, 120)));
     }));
+    if (route.key === "thankYou") {
+      const expectedHomePath = `/${route.locale}/`;
+      const currentPath = await page.evaluate(() => window.location.pathname);
+      if (currentPath !== expectedHomePath) {
+        throw new Error(`${route.path} - direct client navigation should return to ${expectedHomePath}, received ${currentPath}`);
+      }
+      continue;
+    }
     await inspectRenderedPage(page, route);
   }
 }
@@ -1200,6 +1252,11 @@ async function run() {
   const baseUrl = `http://127.0.0.1:${port}`;
   const browser = await puppeteer.launch({ args: ["--no-sandbox", "--disable-setuid-sandbox"] });
   const page = await browser.newPage();
+  const prerenderFlagScript = await page.evaluateOnNewDocument(() => {
+    if (/\/(?:danke|thank-you)\/?$/.test(window.location.pathname)) {
+      window.__PUTZELF_PRERENDER__ = true;
+    }
+  });
   page.setDefaultNavigationTimeout(60000);
   try {
     for (const route of routes) {
@@ -1215,6 +1272,7 @@ async function run() {
       await fs.promises.writeFile(outputPath, html, "utf8");
     }
 
+    await page.removeScriptToEvaluateOnNewDocument(prerenderFlagScript.identifier);
     await writePrivateRouteShells();
     await verifyClientRenderedRoutes(page, baseUrl, routes);
     await verifyPrivateClientRoutes(page, baseUrl);

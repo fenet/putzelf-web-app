@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { ArrowRight, Mail, MapPin, MessageSquareText, Phone } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Navbar from "../components/Navbar";
@@ -13,13 +13,14 @@ const initialForm = {
   name: "",
   email: "",
   phone: "",
-  location: "vienna",
+  location: "",
   subject: "",
   message: ""
 };
 
 export default function Contact() {
   const location = useLocation();
+  const navigate = useNavigate();
   const locale = getLocaleFromPathname(location.pathname);
   const { t } = useTranslation();
   const [form, setForm] = useState(initialForm);
@@ -79,9 +80,16 @@ export default function Contact() {
         throw new Error(data?.error || t("contact.errors.submitFailed"));
       }
 
-      setStatus({ type: "success", message: t("contact.submit.success") });
-      setForm(initialForm);
-      setErrors({});
+      navigate(getLocalizedPath(locale, "thankYou"), {
+        replace: true,
+        state: {
+          thankYouAccess: true,
+          conversion: {
+            standort: form.location === "graz" ? "Graz" : "Wien",
+            formular: "kontakt",
+          },
+        },
+      });
     } catch (error) {
       setStatus({
         type: "error",
@@ -266,12 +274,14 @@ export default function Contact() {
                   <select
                     id="location"
                     name="location"
+                    required
                     value={form.location}
                     onChange={handleChange}
                     className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-slate-900 outline-none transition focus:border-sky-500 focus:bg-white focus:ring-2 focus:ring-sky-100"
                     aria-invalid={Boolean(errors.location)}
                     aria-describedby={errors.location ? "location-error" : undefined}
                   >
+                    <option value="">{t("contact.locations.select")}</option>
                     <option value="vienna">{t("contact.locations.vienna")}</option>
                     <option value="graz">{t("contact.locations.graz")}</option>
                   </select>

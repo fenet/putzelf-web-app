@@ -17,6 +17,18 @@ export const routeRegistry = {
     prerender: true,
     sitemap: { changefreq: "monthly", priority: 0.8 },
   },
+  cityVienna: {
+    de: "/wien",
+    en: "/vienna",
+    prerender: true,
+    sitemap: { changefreq: "monthly", priority: 0.7 },
+  },
+  cityGraz: {
+    de: "/graz",
+    en: "/graz",
+    prerender: true,
+    sitemap: { changefreq: "monthly", priority: 0.7 },
+  },
   businessMaintenance: {
     de: "/services/unterhaltsreinigung-gewerbe",
     en: "/services/maintenance-cleaning-business",
@@ -85,6 +97,8 @@ export const routeRegistry = {
   },
   // Keep the commercial service inquiry out of search while prerendering its initial HTML.
   booking: { de: "/booking", en: "/booking", prerender: true, noindex: true },
+  // Transactional confirmation pages are intentionally hidden from navigation and the sitemap.
+  thankYou: { de: "/danke", en: "/thank-you", prerender: true, noindex: true },
   order: { de: "/order/:id", en: "/order/:id", prerender: false, noindex: true },
   blog: {
     de: "/blog",

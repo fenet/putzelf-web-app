@@ -44,6 +44,7 @@ export default function Seo({
   noindex = false,
   pageSchemas = [],
   mainEntityId,
+  aboutId,
   breadcrumbs = [],
 }) {
   const canonical = absoluteHttpUrl(path || "/");
@@ -61,6 +62,7 @@ export default function Seo({
     lang: langForData,
     pageSchemas,
     mainEntityId,
+    aboutId,
     breadcrumbs: breadcrumbs.map((item) => ({
       ...item,
       url: absoluteHttpUrl(item.url),

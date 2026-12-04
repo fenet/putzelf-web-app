@@ -277,12 +277,17 @@ export default function LandingAlternative() {
           </div>
 
           <div className="mt-7 grid gap-4 md:grid-cols-2">
-            <article className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Link
+              to={getLocalizedPath(lang, "cityVienna")}
+              className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#0097b2] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0097b2]"
+            >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0097b2]/10 text-[#0097b2]">
                 <MapPin className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h4 className="text-xl font-bold">{c.locations.vienna}</h4>
+                <h4 className="text-xl font-bold group-hover:text-[#0097b2]">
+                  {c.locations.vienna}
+                </h4>
                 <p className="mt-1 text-sm font-medium text-[#0097b2]">
                   {c.locations.headquarters}
                 </p>
@@ -291,14 +296,19 @@ export default function LandingAlternative() {
                   {c.locations.viennaPostal}
                 </address>
               </div>
-            </article>
+            </Link>
 
-            <article className="flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <Link
+              to={getLocalizedPath(lang, "cityGraz")}
+              className="group flex items-start gap-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-[#0097b2] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#0097b2]"
+            >
               <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0097b2]/10 text-[#0097b2]">
                 <MapPin className="h-5 w-5" aria-hidden="true" />
               </span>
               <div>
-                <h4 className="text-xl font-bold">{c.locations.graz}</h4>
+                <h4 className="text-xl font-bold group-hover:text-[#0097b2]">
+                  {c.locations.graz}
+                </h4>
                 <p className="mt-1 text-sm font-medium text-[#0097b2]">
                   {c.locations.branch}
                 </p>
@@ -307,7 +317,7 @@ export default function LandingAlternative() {
                   {c.locations.grazPostal}
                 </address>
               </div>
-            </article>
+            </Link>
           </div>
         </div>
       </section>

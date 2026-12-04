@@ -7,6 +7,7 @@ export const siteHomeUrl = new URL("/de/", `${siteOrigin}/`).href;
 export const schemaIds = {
   organization: `${siteOrigin}/#organization`,
   localBusiness: `${siteOrigin}/#localbusiness`,
+  grazBranch: `${siteOrigin}/#graz-branch`,
   webSite: `${siteOrigin}/#website`,
   logo: `${siteOrigin}/#logo`,
 };
@@ -28,6 +29,7 @@ export function buildSiteStructuredData({
   lang = "de",
   pageSchemas = [],
   mainEntityId,
+  aboutId = schemaIds.localBusiness,
   breadcrumbs = [],
 }) {
   const pageId = `${canonical}#webpage`;
@@ -57,7 +59,7 @@ export function buildSiteStructuredData({
     description: description || undefined,
     inLanguage: lang,
     isPartOf: { "@id": schemaIds.webSite },
-    about: { "@id": schemaIds.localBusiness },
+    about: { "@id": aboutId },
     publisher: { "@id": schemaIds.organization },
     mainEntity: mainEntityId ? { "@id": mainEntityId } : undefined,
     breadcrumb: breadcrumbSchema ? { "@id": breadcrumbSchema["@id"] } : undefined,
@@ -95,6 +97,27 @@ export function buildSiteStructuredData({
           ? ["Vienna and surrounding areas", "Graz and surrounding areas"]
           : ["Wien samt Umgebung", "Graz samt Umgebung"],
         parentOrganization: { "@id": schemaIds.organization },
+      },
+      {
+        "@type": "LocalBusiness",
+        "@id": schemaIds.grazBranch,
+        name: "PutzELF Graz",
+        url: new URL("/de/graz", `${siteOrigin}/`).href,
+        description: lang === "en"
+          ? "PutzELF's branch location for commercial cleaning inquiries in Graz."
+          : "PutzELF-Filiale für Anfragen zu gewerblichen Reinigungsleistungen in Graz.",
+        telephone: "+436766300167",
+        email: "office.stmk@putzelf.com",
+        image: { "@id": schemaIds.logo },
+        address: {
+          "@type": "PostalAddress",
+          streetAddress: "Waagner-Biro-Straße 47",
+          postalCode: "8020",
+          addressLocality: "Graz",
+          addressCountry: "AT",
+        },
+        areaServed: lang === "en" ? "Graz and surrounding areas" : "Graz samt Umgebung",
+        branchOf: { "@id": schemaIds.organization },
       },
       {
         "@type": "ImageObject",

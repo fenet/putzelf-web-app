@@ -42,6 +42,15 @@ const resources = {
         ok: "OK",
         backToHome: "Back to home"
       },
+      thankYou: {
+        seoTitle: "Thank you for your inquiry | PutzELF",
+        seoDescription: "Your inquiry has been received by PutzELF.",
+        title: "Thank you for your inquiry",
+        message: "We have received your message and will get back to you shortly.",
+        bookingId: "Booking ID: {{id}}",
+        unavailableTitle: "No submitted inquiry found",
+        unavailableMessage: "This confirmation page is available after a successful form submission."
+      },
       notFound: {
         title: "Oops! Nothing to clean here. 🧹",
         message: "Looks like this page has gone missing. Don't worry – we'll get you back on track.",
@@ -224,6 +233,70 @@ const resources = {
           { key: "privacy", label: "Privacy policy" },
           { key: "imprint", label: "Imprint" }
         ]
+      },
+      locationsPage: {
+        vienna: {
+          metaTitle: "Commercial Cleaning in Vienna",
+          metaDescription: "Commercial cleaning for offices and business premises in Vienna. PutzELF's company headquarters is at Simmeringer Hauptstraße 24.",
+          breadcrumbName: "Vienna",
+          eyebrow: "PutzELF company headquarters",
+          heading: "Commercial Cleaning for Businesses in Vienna",
+          intro: "PutzELF provides commercial cleaning for offices, business premises and shared areas in Vienna. This location page connects local businesses with relevant services and inquiry channels.",
+          coverage: "We serve businesses in Vienna and surrounding areas. Availability for a specific property can be confirmed with your inquiry.",
+          locationHeading: "Our Vienna location",
+          locationType: "Company headquarters",
+          streetAddress: "Simmeringer Hauptstraße 24",
+          postalAddress: "1110 Vienna",
+          country: "Austria",
+          email: "office@putzelf.com",
+          servicesHeading: "Commercial cleaning services in Vienna",
+          servicesIntro: "Choose a service to see its scope and send an inquiry for your business premises in Vienna.",
+          serviceDescriptions: {
+            businessMaintenance: "Recurring cleaning planned around the requirements of your business premises.",
+            businessDeep: "Detailed cleaning for intensive or periodic cleaning requirements.",
+            businessStaircase: "Scheduled care for staircases and shared areas in managed buildings.",
+            businessConstruction: "Rough and final cleaning for commercial properties after building work.",
+            businessWindow: "Cleaning for business glass, window frames and storefronts.",
+            businessIndustrial: "Cleaning for machinery and production areas, planned around operational requirements."
+          },
+          processHeading: "How to request cleaning in Vienna",
+          processSteps: ["Send an inquiry with the property details.", "Discuss the required scope and timing with PutzELF.", "Receive a proposal based on the agreed requirements."],
+          inquiryCta: "Start an inquiry",
+          contactCta: "Contact PutzELF",
+          contactHeading: "Discuss your Vienna business premises",
+          contactText: "Contact the PutzELF team about your property, required service and preferred timing."
+        },
+        graz: {
+          metaTitle: "Commercial Cleaning in Graz",
+          metaDescription: "Commercial cleaning for offices and business premises in Graz. The PutzELF branch is at Waagner-Biro-Straße 47.",
+          breadcrumbName: "Graz",
+          eyebrow: "PutzELF branch in Graz",
+          heading: "Commercial Cleaning for Businesses in Graz",
+          intro: "PutzELF provides commercial cleaning for offices, business premises and shared areas in Graz. The Graz branch is the local contact point for businesses asking about cleaning services.",
+          coverage: "We serve businesses in Graz and surrounding areas. Availability for a specific property can be confirmed with your inquiry.",
+          locationHeading: "Our Graz location",
+          locationType: "Branch",
+          streetAddress: "Waagner-Biro-Straße 47",
+          postalAddress: "8020 Graz",
+          country: "Austria",
+          email: "office.stmk@putzelf.com",
+          servicesHeading: "Commercial cleaning services in Graz",
+          servicesIntro: "Choose a service to see its scope and send an inquiry for your business premises in Graz.",
+          serviceDescriptions: {
+            businessMaintenance: "Recurring cleaning planned around the requirements of your business premises.",
+            businessDeep: "Detailed cleaning for intensive or periodic cleaning requirements.",
+            businessStaircase: "Scheduled care for staircases and shared areas in managed buildings.",
+            businessConstruction: "Rough and final cleaning for commercial properties after building work.",
+            businessWindow: "Cleaning for business glass, window frames and storefronts.",
+            businessIndustrial: "Cleaning for machinery and production areas, planned around operational requirements."
+          },
+          processHeading: "How to request cleaning in Graz",
+          processSteps: ["Send an inquiry with the property details.", "Discuss the required scope and timing with PutzELF.", "Receive a proposal based on the agreed requirements."],
+          inquiryCta: "Start an inquiry",
+          contactCta: "Contact PutzELF",
+          contactHeading: "Discuss your Graz business premises",
+          contactText: "Contact the PutzELF Graz branch about your property, required service and preferred timing."
+        }
       },
       services: {
         cta: "Request an offer",
@@ -625,6 +698,7 @@ const resources = {
           email: "Email Address"
         },
         locations: {
+          select: "Select a location",
           vienna: "Vienna",
           graz: "Graz"
         },
@@ -1001,6 +1075,15 @@ const resources = {
         ok: "OK",
         backToHome: "Zur Startseite"
       },
+      thankYou: {
+        seoTitle: "Vielen Dank für Ihre Anfrage | PutzELF",
+        seoDescription: "PutzELF hat Ihre Anfrage erhalten.",
+        title: "Vielen Dank für Ihre Anfrage",
+        message: "Wir haben Ihre Nachricht erhalten und melden uns zeitnah bei Ihnen.",
+        bookingId: "Buchungsnummer: {{id}}",
+        unavailableTitle: "Keine übermittelte Anfrage gefunden",
+        unavailableMessage: "Diese Bestätigungsseite ist nach erfolgreicher Übermittlung eines Formulars verfügbar."
+      },
       notFound: {
         title: "Ups! Hier ist nichts zu putzen. 🧹",
         message: "Diese Seite wurde leider nicht gefunden. Wir bringen Sie zurück zur Startseite.",
@@ -1182,6 +1265,70 @@ const resources = {
           { key: "privacy", label: "Datenschutz" },
           { key: "imprint", label: "Impressum" }
         ]
+      },
+      locationsPage: {
+        vienna: {
+          metaTitle: "Gewerbliche Reinigung in Wien",
+          metaDescription: "Gewerbliche Reinigung für Büros und Betriebsräume in Wien. Der Unternehmenssitz von PutzELF befindet sich in der Simmeringer Hauptstraße 24.",
+          breadcrumbName: "Wien",
+          eyebrow: "Unternehmenssitz von PutzELF",
+          heading: "Gewerbliche Reinigung für Unternehmen in Wien",
+          intro: "PutzELF bietet gewerbliche Reinigung für Büros, Betriebsräume und Gemeinschaftsflächen in Wien. Diese Standortseite führt Unternehmen zu den passenden Leistungen und Anfragewegen.",
+          coverage: "Wir betreuen Unternehmen in Wien und Umgebung. Die Verfügbarkeit für ein konkretes Objekt klären wir gerne im Rahmen Ihrer Anfrage.",
+          locationHeading: "Unser Standort in Wien",
+          locationType: "Unternehmenssitz",
+          streetAddress: "Simmeringer Hauptstraße 24",
+          postalAddress: "1110 Wien",
+          country: "Österreich",
+          email: "office@putzelf.com",
+          servicesHeading: "Gewerbliche Reinigungsleistungen in Wien",
+          servicesIntro: "Wählen Sie eine Leistung, um den Umfang anzusehen und eine Anfrage für Ihre Betriebsräume in Wien zu senden.",
+          serviceDescriptions: {
+            businessMaintenance: "Regelmäßige Reinigung, abgestimmt auf die Anforderungen Ihrer Betriebsräume.",
+            businessDeep: "Gründliche Reinigung bei intensivem oder regelmäßigem Grundreinigungsbedarf.",
+            businessStaircase: "Geplante Pflege von Stiegenhäusern und Gemeinschaftsflächen in betreuten Gebäuden.",
+            businessConstruction: "Grob- und Feinreinigung gewerblicher Objekte nach Bauarbeiten.",
+            businessWindow: "Reinigung von Glasflächen, Fensterrahmen und Schaufronten von Unternehmen.",
+            businessIndustrial: "Reinigung von Maschinen und Produktionsflächen, abgestimmt auf betriebliche Anforderungen."
+          },
+          processHeading: "So fragen Sie eine Reinigung in Wien an",
+          processSteps: ["Senden Sie eine Anfrage mit den Objektdaten.", "Besprechen Sie Leistungsumfang und Zeitrahmen mit PutzELF.", "Sie erhalten ein Angebot auf Basis der abgestimmten Anforderungen."],
+          inquiryCta: "Anfrage starten",
+          contactCta: "PutzELF kontaktieren",
+          contactHeading: "Besprechen Sie Ihren Wiener Betriebsstandort",
+          contactText: "Kontaktieren Sie das PutzELF-Team zu Ihrem Objekt, dem gewünschten Leistungsumfang und Ihrem Zeitrahmen."
+        },
+        graz: {
+          metaTitle: "Gewerbliche Reinigung in Graz",
+          metaDescription: "Gewerbliche Reinigung für Büros und Betriebsräume in Graz. Die PutzELF-Filiale befindet sich in der Waagner-Biro-Straße 47.",
+          breadcrumbName: "Graz",
+          eyebrow: "PutzELF-Filiale in Graz",
+          heading: "Gewerbliche Reinigung für Unternehmen in Graz",
+          intro: "PutzELF bietet gewerbliche Reinigung für Büros, Betriebsräume und Gemeinschaftsflächen in Graz. Die Grazer Filiale ist die lokale Anlaufstelle für Unternehmen, die sich zu Reinigungsleistungen informieren möchten.",
+          coverage: "Wir betreuen Unternehmen in Graz und Umgebung. Die Verfügbarkeit für ein konkretes Objekt klären wir gerne im Rahmen Ihrer Anfrage.",
+          locationHeading: "Unser Standort in Graz",
+          locationType: "Filiale",
+          streetAddress: "Waagner-Biro-Straße 47",
+          postalAddress: "8020 Graz",
+          country: "Österreich",
+          email: "office.stmk@putzelf.com",
+          servicesHeading: "Gewerbliche Reinigungsleistungen in Graz",
+          servicesIntro: "Wählen Sie eine Leistung, um den Umfang anzusehen und eine Anfrage für Ihre Betriebsräume in Graz zu senden.",
+          serviceDescriptions: {
+            businessMaintenance: "Regelmäßige Reinigung, abgestimmt auf die Anforderungen Ihrer Betriebsräume.",
+            businessDeep: "Gründliche Reinigung bei intensivem oder regelmäßigem Grundreinigungsbedarf.",
+            businessStaircase: "Geplante Pflege von Stiegenhäusern und Gemeinschaftsflächen in betreuten Gebäuden.",
+            businessConstruction: "Grob- und Feinreinigung gewerblicher Objekte nach Bauarbeiten.",
+            businessWindow: "Reinigung von Glasflächen, Fensterrahmen und Schaufronten von Unternehmen.",
+            businessIndustrial: "Reinigung von Maschinen und Produktionsflächen, abgestimmt auf betriebliche Anforderungen."
+          },
+          processHeading: "So fragen Sie eine Reinigung in Graz an",
+          processSteps: ["Senden Sie eine Anfrage mit den Objektdaten.", "Besprechen Sie Leistungsumfang und Zeitrahmen mit PutzELF.", "Sie erhalten ein Angebot auf Basis der abgestimmten Anforderungen."],
+          inquiryCta: "Anfrage starten",
+          contactCta: "PutzELF kontaktieren",
+          contactHeading: "Besprechen Sie Ihren Grazer Betriebsstandort",
+          contactText: "Kontaktieren Sie die PutzELF-Filiale Graz zu Ihrem Objekt, dem gewünschten Leistungsumfang und Ihrem Zeitrahmen."
+        }
       },
       contact: {
         callNow: "Rufen Sie uns an"
@@ -1585,6 +1732,7 @@ const resources = {
           email: "E-Mail-Adresse"
         },
         locations: {
+          select: "Bitte Standort auswählen",
           vienna: "Wien",
           graz: "Graz"
         },

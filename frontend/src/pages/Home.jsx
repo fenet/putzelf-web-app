@@ -7,7 +7,6 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Unternehmen } from "../components/Navbar";
 import { Gift } from "lucide-react";
 import Seo from "../components/Seo";
-import Confetti from "react-confetti";
 import { getLocalizedAlternates, getLocalizedPath, getLocaleFromPathname } from "../lib/localeRoutes";
 
 export default function Home() {
@@ -240,7 +239,6 @@ export default function Home() {
 
   const [gdprConsent, setGdprConsent] = useState(false);
   const [notes, setNotes] = useState("");
-  const [successBooking, setSuccessBooking] = useState(null);
   const [showWindowModal, setShowWindowModal] = useState(false);
 
   const [availableSlots, setAvailableSlots] = useState([]);
@@ -626,8 +624,17 @@ export default function Home() {
         });
       } catch (_) {}
 
-      // Show in-place success state instead of redirecting to order page
-      setSuccessBooking(data);
+      navigate(getLocalizedPath(locale, "thankYou"), {
+        replace: true,
+        state: {
+          thankYouAccess: true,
+          bookingId: data?.id ?? null,
+          conversion: {
+            standort: serviceLocation === "graz" ? "Graz" : "Wien",
+            formular: "booking",
+          },
+        },
+      });
     } catch (err) {
       console.error(err);
       alert(
@@ -730,22 +737,7 @@ export default function Home() {
         >
           {t("home.title")}
         </h1>
-        {successBooking ? (
-          <div className="bg-white p-6 rounded-2xl shadow-md text-center">
-            {typeof window !== "undefined" && !window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches && (
-              <Confetti
-                width={window.innerWidth}
-                height={window.innerHeight}
-                recycle={false}
-                numberOfPieces={150}
-              />
-            )}
-            <h2 className="text-2xl font-bold mb-2">{t("home.successTitle", { defaultValue: "Inquiry sent successfully" })}</h2>
-            <p className="mb-4">{t("home.successMessage", { defaultValue: "Thank you! Your inquiry has been successfully submitted." })}</p>
-            <p className="text-sm text-gray-600">{t("home.bookingId", { id: successBooking.id, defaultValue: `Booking ID: ${successBooking.id}` })}</p>
-          </div>
-        ) : (
-          <form
+        <form
             onSubmit={handleSubmit}
             className="bg-white p-6 rounded-2xl shadow-md space-y-6"
           >
@@ -1249,8 +1241,7 @@ export default function Home() {
           >
             {t("home.submitInquiry")}
           </button>
-          </form>
-        )}
+        </form>
       </div>
     </div>
   );

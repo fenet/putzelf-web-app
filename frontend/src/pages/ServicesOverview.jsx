@@ -88,6 +88,18 @@ export default function ServicesOverview() {
         })}
       </section>
 
+      <section className="mt-10 rounded-2xl border border-slate-200 bg-slate-50 p-6">
+        <h2 className="text-2xl font-semibold">{t("landingAlternative.locations.title")}</h2>
+        <div className="mt-4 flex flex-wrap gap-3">
+          <Link to={getLocalizedPath(locale, "cityVienna")} className="rounded-lg bg-white px-4 py-3 font-medium text-slate-800 ring-1 ring-slate-200 hover:text-[#0097b2]">
+            {t("landingAlternative.locations.vienna")}
+          </Link>
+          <Link to={getLocalizedPath(locale, "cityGraz")} className="rounded-lg bg-white px-4 py-3 font-medium text-slate-800 ring-1 ring-slate-200 hover:text-[#0097b2]">
+            {t("landingAlternative.locations.graz")}
+          </Link>
+        </div>
+      </section>
+
       <section className="mt-12">
         <h2 className="text-2xl font-semibold">{t('services.overview.whoForTitle')}</h2>
         <p className="mt-3 text-slate-700">{t('services.overview.whoForText')}</p>

@@ -12,11 +12,13 @@ import CookieConsent from "./components/CookieConsent";
 
 const LandingAlternative = lazy(() => import("./pages/LandingAlternative"));
 const ServicesOverview = lazy(() => import("./pages/ServicesOverview"));
+const LocationPage = lazy(() => import("./pages/LocationPage"));
 const ServiceGeneric = lazy(() => import("./pages/ServiceGeneric"));
 const Contact = lazy(() => import("./pages/Contact"));
 const JobOpening = lazy(() => import("./pages/JobOpening"));
 const GetPartners = lazy(() => import("./pages/GetPartners"));
 const Home = lazy(() => import("./pages/Home"));
+const ThankYou = lazy(() => import("./pages/ThankYou"));
 const Order = lazy(() => import("./pages/Order"));
 const Imprint = lazy(() => import("./pages/Imprint"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
@@ -134,10 +136,12 @@ export default function App() {
           <Route index element={<LandingAlternative />} />
           <Route path="landing-alt" element={<LegacyRedirect to="/de/" />} />
           <Route path="services" element={<ServicesOverview />} />
-          <Route path="services/wien" element={<LegacyRedirect to="/de/services" />} />
-          <Route path="services/graz" element={<LegacyRedirect to="/de/services" />} />
-          <Route path="wien/services" element={<LegacyRedirect to="/de/services" />} />
-          <Route path="graz/services" element={<LegacyRedirect to="/de/services" />} />
+          <Route path="wien" element={<LocationPage />} />
+          <Route path="graz" element={<LocationPage />} />
+          <Route path="services/wien" element={<LegacyRedirect to="/de/wien" />} />
+          <Route path="services/graz" element={<LegacyRedirect to="/de/graz" />} />
+          <Route path="wien/services" element={<LegacyRedirect to="/de/wien" />} />
+          <Route path="graz/services" element={<LegacyRedirect to="/de/graz" />} />
           {/* Removed specific service pages per request */}
           {/* Retired consumer URLs keep a client-side fallback; servers also issue permanent redirects. */}
           <Route path="services/unterhaltsreinigung" element={<LegacyRedirect to="/de/services/unterhaltsreinigung-gewerbe" />} />
@@ -162,6 +166,7 @@ export default function App() {
           <Route path="impressum" element={<Imprint />} />
 
           <Route path="booking" element={<Layout><Home /></Layout>} />
+          <Route path="danke" element={<ThankYou />} />
           <Route path="order/:id" element={<Layout><Order /></Layout>} />
           <Route path="profile" element={<LegacyRedirect to="/de/booking" />} />
           <Route path="calculator" element={<LegacyRedirect to="/de/booking" />} />
@@ -178,8 +183,10 @@ export default function App() {
           <Route index element={<LandingAlternative />} />
           <Route path="landing-alt" element={<LegacyRedirect to="/en/" />} />
           <Route path="services" element={<ServicesOverview />} />
-          <Route path="vienna/services" element={<LegacyRedirect to="/en/services" />} />
-          <Route path="graz/services" element={<LegacyRedirect to="/en/services" />} />
+          <Route path="vienna" element={<LocationPage />} />
+          <Route path="graz" element={<LocationPage />} />
+          <Route path="vienna/services" element={<LegacyRedirect to="/en/vienna" />} />
+          <Route path="graz/services" element={<LegacyRedirect to="/en/graz" />} />
           {/* Removed specific service pages per request */}
           {/* Retired consumer URLs keep a client-side fallback; servers also issue permanent redirects. */}
           <Route path="services/maintenance-cleaning" element={<LegacyRedirect to="/en/services/maintenance-cleaning-business" />} />
@@ -203,6 +210,7 @@ export default function App() {
           <Route path="privacy" element={<PrivacyPolicy />} />
           <Route path="imprint" element={<Imprint />} />
           <Route path="booking" element={<Layout><Home /></Layout>} />
+          <Route path="thank-you" element={<ThankYou />} />
           <Route path="order/:id" element={<Layout><Order /></Layout>} />
           <Route path="profile" element={<LegacyRedirect to="/en/booking" />} />
           <Route path="calculator" element={<LegacyRedirect to="/en/booking" />} />

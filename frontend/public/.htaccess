@@ -62,13 +62,19 @@ RewriteRule ^en/services/residential-cleaning/?$ - [G,NC,L]
 RewriteRule ^(de|en)/calculator/?$ https://putzelf.com/$1/booking [R=301,L,NC]
 RewriteRule ^calculator/?$ https://putzelf.com/de/booking [R=301,L,NC]
 
-# Retire the old city landing URLs in favor of the localized services hubs.
+# Send old city-service URL variants to their localized city pages.
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^de/services/(?:wien|graz)/?$ https://putzelf.com/de/services [R=301,L,NC]
+RewriteRule ^de/services/wien/?$ https://putzelf.com/de/wien [R=301,L,NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^de/(?:wien|graz)/services/?$ https://putzelf.com/de/services [R=301,L,NC]
+RewriteRule ^de/services/graz/?$ https://putzelf.com/de/graz [R=301,L,NC]
 RewriteCond %{ENV:REDIRECT_STATUS} ^$
-RewriteRule ^en/(?:vienna|graz)/services/?$ https://putzelf.com/en/services [R=301,L,NC]
+RewriteRule ^de/wien/services/?$ https://putzelf.com/de/wien [R=301,L,NC]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^de/graz/services/?$ https://putzelf.com/de/graz [R=301,L,NC]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^en/vienna/services/?$ https://putzelf.com/en/vienna [R=301,L,NC]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^en/graz/services/?$ https://putzelf.com/en/graz [R=301,L,NC]
 
 # Send the listed legacy URLs directly to their final canonical pages when
 # requested through www or HTTP. Query strings are preserved by default.
@@ -134,7 +140,7 @@ RewriteRule ^ https://putzelf.com%{REQUEST_URI} [R=301,L,NE]
 
 # Keep booking and transactional routes fetchable so crawlers can see noindex.
 <IfModule mod_setenvif.c>
-  SetEnvIfNoCase Request_URI "^/(?:de|en)/(?:booking|profile|login|register|admin|order)(?:/|$)" PutzELFNoIndex=1
+  SetEnvIfNoCase Request_URI "^/(?:de|en)/(?:booking|profile|login|register|admin|order|danke|thank-you)(?:/|$)" PutzELFNoIndex=1
 </IfModule>
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow" env=PutzELFNoIndex
